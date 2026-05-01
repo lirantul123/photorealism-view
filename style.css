@@ -1,0 +1,100 @@
+:root {
+    --accent: #00e676; /* Change to #30b1ff for Blue */
+    --bg: rgba(10, 20, 15, 0.95);
+    --btn-bg: #112217;
+  }
+  
+  body { 
+    margin: 0; 
+    padding: 0; 
+    overflow: hidden; 
+    font-family: 'Segoe UI', sans-serif; 
+    background: #000; 
+  }
+  
+  #cesiumContainer { 
+    width: 100vw; 
+    height: 100vh; 
+  }
+  
+  #menu {
+    position: absolute; 
+    top: 20px; 
+    left: 20px; 
+    z-index: 100;
+    background: var(--bg); 
+    color: white; 
+    padding: 20px;
+    border-radius: 12px; 
+    width: 280px; 
+    border: 1px solid var(--accent);
+    max-height: 85vh; 
+    overflow-y: auto; 
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+  }
+  
+  #menu::-webkit-scrollbar { 
+    width: 4px; 
+  }
+  
+  #menu::-webkit-scrollbar-thumb { 
+    background: var(--accent); 
+    border-radius: 10px; 
+  }
+  
+  .section-title { 
+    font-size: 11px; 
+    color: var(--accent); 
+    text-transform: uppercase; 
+    margin: 20px 0 10px 0; 
+    letter-spacing: 2px; 
+    font-weight: bold; 
+    border-bottom: 1px solid rgba(0, 230, 118, 0.2); 
+    padding-bottom: 4px; 
+  }
+  
+  .section-title:first-of-type { 
+    margin-top: 0; 
+  }
+  
+  button.loc-btn { 
+    display: block; 
+    width: 100%; 
+    margin: 6px 0; 
+    padding: 12px;
+    border: none; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-weight: 600; 
+    text-align: left;
+    transition: all 0.2s ease; 
+    font-size: 14px; 
+    color: white;
+    background: var(--btn-bg); 
+    border-left: 4px solid var(--accent);
+  }
+  
+  button.loc-btn:hover { 
+    background: var(--accent); 
+    color: #000; 
+    transform: translateX(4px); 
+  }
+  
+  h2 { 
+    margin: 0 0 5px 0; 
+    font-size: 24px; 
+    color: var(--accent); 
+    text-shadow: 0 0 8px var(--accent);
+  }
+  
+  p { 
+    margin: 0 0 15px 0; 
+    font-size: 12px; 
+    color: #aaa; 
+    line-height: 1.4; 
+  }
+  
+  /* Hides the Google/Cesium credits at the bottom */
+  .cesium-viewer-bottom {
+    display: none !important;
+  }

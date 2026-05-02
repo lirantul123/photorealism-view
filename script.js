@@ -1,4 +1,4 @@
-Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJmM2M5NzUxYy05YWRiLTRiNzAtOTQ5Yi0wMGJhYzQwYzNiZDkiLCJpZCI6NDI1NzQwLCJpYXQiOjE3Nzc1NDk2MDR9.Z1tavZHAfc4hSD6V8-bdHJlcirZb-rEHWtbpFkmNCtQ';
+Cesium.Ion.defaultAccessToken = 'YOUR_CESIUM_IOM_TOKEN';
 
 const categories = {
   "North America": [
@@ -56,7 +56,7 @@ async function load3D() {
     const googleTileset = await Cesium.createGooglePhotorealistic3DTileset();
     viewer.scene.primitives.add(googleTileset);
   } catch (e) {
-    console.error("Failed to load 3D tiles", e);
+    console.error("3D Tiles failed to load", e);
   }
 }
 load3D();
@@ -69,6 +69,30 @@ function flyTo(lon, lat, height, heading, pitch) {
       pitch: Cesium.Math.toRadians(pitch) 
     },
     duration: 3
+  });
+}
+
+function rotate(degrees) {
+  viewer.camera.flyTo({
+    destination: viewer.camera.position,
+    orientation: {
+      heading: viewer.camera.heading + Cesium.Math.toRadians(degrees),
+      pitch: viewer.camera.pitch,
+      roll: viewer.camera.roll
+    },
+    duration: 0.8
+  });
+}
+
+function resetNorth() {
+  viewer.camera.flyTo({
+    destination: viewer.camera.position,
+    orientation: {
+      heading: 0.0,
+      pitch: viewer.camera.pitch,
+      roll: 0.0
+    },
+    duration: 1.2
   });
 }
 

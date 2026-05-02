@@ -1,100 +1,128 @@
 :root {
-    --accent: #00e676; /* Change to #30b1ff for Blue */
-    --bg: rgba(10, 20, 15, 0.95);
-    --btn-bg: #112217;
-  }
+  --accent: #00e676; 
+  --bg: rgba(10, 20, 15, 0.9);
+  --btn-bg: rgba(17, 34, 23, 0.85);
+}
   
-  body { 
-    margin: 0; 
-    padding: 0; 
-    overflow: hidden; 
-    font-family: 'Segoe UI', sans-serif; 
-    background: #000; 
-  }
-  
-  #cesiumContainer { 
-    width: 100vw; 
-    height: 100vh; 
-  }
-  
-  #menu {
-    position: absolute; 
-    top: 20px; 
-    left: 20px; 
-    z-index: 100;
-    background: var(--bg); 
-    color: white; 
-    padding: 20px;
-    border-radius: 12px; 
-    width: 280px; 
-    border: 1px solid var(--accent);
-    max-height: 85vh; 
-    overflow-y: auto; 
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
-  }
-  
-  #menu::-webkit-scrollbar { 
-    width: 4px; 
-  }
-  
-  #menu::-webkit-scrollbar-thumb { 
-    background: var(--accent); 
-    border-radius: 10px; 
-  }
-  
-  .section-title { 
-    font-size: 11px; 
-    color: var(--accent); 
-    text-transform: uppercase; 
-    margin: 20px 0 10px 0; 
-    letter-spacing: 2px; 
-    font-weight: bold; 
-    border-bottom: 1px solid rgba(0, 230, 118, 0.2); 
-    padding-bottom: 4px; 
-  }
-  
-  .section-title:first-of-type { 
-    margin-top: 0; 
-  }
-  
-  button.loc-btn { 
-    display: block; 
-    width: 100%; 
-    margin: 6px 0; 
-    padding: 12px;
-    border: none; 
-    border-radius: 6px; 
-    cursor: pointer; 
-    font-weight: 600; 
-    text-align: left;
-    transition: all 0.2s ease; 
-    font-size: 14px; 
-    color: white;
-    background: var(--btn-bg); 
-    border-left: 4px solid var(--accent);
-  }
-  
-  button.loc-btn:hover { 
-    background: var(--accent); 
-    color: #000; 
-    transform: translateX(4px); 
-  }
-  
-  h2 { 
-    margin: 0 0 5px 0; 
-    font-size: 24px; 
-    color: var(--accent); 
-    text-shadow: 0 0 8px var(--accent);
-  }
-  
-  p { 
-    margin: 0 0 15px 0; 
-    font-size: 12px; 
-    color: #aaa; 
-    line-height: 1.4; 
-  }
-  
-  /* Hides the Google/Cesium credits at the bottom */
-  .cesium-viewer-bottom {
-    display: none !important;
-  }
+body { 
+  margin: 0; 
+  padding: 0; 
+  overflow: hidden; 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+  background: #000; 
+}
+
+#cesiumContainer { 
+  width: 100vw; 
+  height: 100vh; 
+}
+
+#menu {
+  position: absolute; 
+  top: 20px; 
+  left: 20px; 
+  z-index: 100;
+  background: var(--bg); 
+  color: white; 
+  padding: 20px;
+  border-radius: 12px; 
+  width: 280px; 
+  border: 1px solid var(--accent);
+  max-height: 85vh; 
+  overflow-y: auto; 
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+#menu::-webkit-scrollbar { width: 4px; }
+#menu::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+h2 { 
+  margin: 0 0 5px 0; 
+  font-size: 22px; 
+  color: var(--accent); 
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
+}
+
+p { margin: 0 0 15px 0; font-size: 12px; color: #aaa; }
+
+.section-title { 
+  font-size: 11px; 
+  color: var(--accent); 
+  text-transform: uppercase; 
+  margin: 20px 0 10px 0; 
+  letter-spacing: 2px; 
+  font-weight: bold; 
+  border-bottom: 1px solid rgba(0, 230, 118, 0.2); 
+  padding-bottom: 4px; 
+}
+
+button.loc-btn { 
+  display: block; 
+  width: 100%; 
+  margin: 6px 0; 
+  padding: 12px;
+  border: none; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  font-weight: 600; 
+  text-align: left;
+  transition: all 0.2s ease; 
+  font-size: 13px; 
+  color: white;
+  background: var(--btn-bg); 
+  border-left: 4px solid var(--accent);
+}
+
+button.loc-btn:hover { 
+  background: var(--accent); 
+  color: #000; 
+  transform: translateX(5px); 
+}
+
+#nav-cluster {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-row { display: flex; gap: 10px; }
+
+.nav-btn {
+  width: 55px;
+  height: 55px;
+  background: var(--btn-bg);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #000;
+  box-shadow: 0 0 20px var(--accent);
+}
+
+.north-btn {
+  height: 35px;
+  width: 100%;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  font-size: 10px;
+}
+
+.cesium-viewer-bottom { display: none !important; }

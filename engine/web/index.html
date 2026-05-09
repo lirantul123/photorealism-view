@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Titan Engine | Maps Interface</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- The Map Frame -->
+  <iframe 
+    id="mapFrame"
+    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d15000!2d-118.2437!3d34.0522!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" 
+    allowfullscreen="" 
+    loading="lazy">
+  </iframe>
+
+  <!-- Navigation Header -->
+  <header class="nav-header">
+    <h1>Titan<span>Engine</span></h1>
+    <div class="status-indicator">Viewer Active</div>
+  </header>
+
+  <!-- Control Sidebar -->
+  <aside class="sidebar">
+    <section>
+      <h2>Location Search</h2>
+      <div class="input-group">
+        <label>Latitude</label>
+        <input id="lat" type="number" step="0.0001" placeholder="e.g. 34.0522" />
+      </div>
+      
+      <div class="input-group">
+        <label>Longitude</label>
+        <input id="lon" type="number" step="0.0001" placeholder="e.g. -118.2437" />
+      </div>
+
+      <button id="updateMap" class="btn-primary">UPDATE VIEW</button>
+    </section>
+  </aside>
+
+  <!-- Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
